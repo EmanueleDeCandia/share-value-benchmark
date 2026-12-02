@@ -1,0 +1,12 @@
+# Dependencies & build
+node_modules/
+dist/
+
+# Local private / reference folders (not published)
+doc/
+web-reference/
+skill/
+
+# OS / editor
+.DS_Store
+Thumbs.db

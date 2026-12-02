@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Caveat:wght@500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  --color-paper: #ece2dd;
+  --color-paper-2: #e4d8d2;
+  --color-paper-3: #f4ede9;
+  --color-ink: #141414;
+  --color-crayon-yellow: #e6d23f;
+  --color-crayon-red: #d85a36;
+  --color-crayon-blue: #4b7cb3;
+  --color-crayon-green: #8bb04c;
+  --color-crayon-brown: #9b6a42;
+  --color-crayon-orange: #d98a3a;
+  --color-crayon-grey: #8e8c84;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- grana carta ---- */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* ---- bordi "a mano" ---- */
+.hand-border {
+  border: 2px solid var(--color-ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.hand-border-sm {
+  border: 1.5px solid var(--color-ink);
+  border-radius: 12px 4px 10px 5px / 5px 10px 4px 12px;
+}
+
+/* ---- evidenziatore pastello ---- */
+.hl {
+  background-image: linear-gradient(104deg, transparent 0.6%, rgba(230, 210, 63, 0.75) 2%, rgba(230, 210, 63, 0.55) 96%, transparent 98%);
+  padding: 0 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hl-red {
+  background-image: linear-gradient(104deg, transparent 0.6%, rgba(216, 90, 54, 0.45) 2%, rgba(216, 90, 54, 0.35) 96%, transparent 98%);
+}
+.hl-blue {
+  background-image: linear-gradient(104deg, transparent 0.6%, rgba(75, 124, 179, 0.4) 2%, rgba(75, 124, 179, 0.3) 96%, transparent 98%);
+}
+.hl-green {
+  background-image: linear-gradient(104deg, transparent 0.6%, rgba(139, 176, 76, 0.5) 2%, rgba(139, 176, 76, 0.38) 96%, transparent 98%);
+}
+
+/* ---- 3D helpers ---- */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.perspective {
+  perspective: 1800px;
+}
+
+/* ---- slider naive ---- */
+input[type="range"].naive {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--color-ink);
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"].naive::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50% 45% 55% 50% / 55% 50% 50% 45%;
+  background: var(--color-crayon-yellow);
+  border: 2px solid var(--color-ink);
+  cursor: grab;
+}
+input[type="range"].naive::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-crayon-yellow);
+  border: 2px solid var(--color-ink);
+  cursor: grab;
+}
+
+/* ---- scrollbar sottile ---- */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+  border-radius: 3px;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+.wiggle:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+/* tabella naive */
+.tbl th,
+.tbl td {
+  border-bottom: 1px solid var(--color-ink);
+  padding: 0.6rem 0.6rem;
+  vertical-align: top;
+}
+.tbl th {
+  font-weight: 600;
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media print {
+  body.p-export > *:not(#root) {
+    display: none !important;
+  }
+  body.p-export header,
+  body.p-export nav,
+  body.p-export footer,
+  body.p-export main > section:not(#studio),
+  body.p-export #studio > *:not(#printbox) {
+    display: none !important;
+  }
+  body.p-export #printbox {
+    display: block !important;
+  }
+  body.p-export #printbox img {
+    width: 100%;
+    display: block;
+    page-break-after: always;
+    break-after: page;
+  }
+}
